@@ -380,7 +380,10 @@
     overflow-x: auto;
     padding-bottom: 6px;
     margin-bottom: 14px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
+  .filter-row::-webkit-scrollbar { display: none; }
   .filter-btn {
     flex-shrink: 0;
     border: 1px solid var(--line);
