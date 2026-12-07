@@ -256,7 +256,7 @@
   }
 
   /* Sections */
-  section { padding: 34px 0; }
+  section { padding: 34px 0; scroll-margin-top: 70px; }
   .sec-head { margin-bottom: 18px; }
   .sec-kicker {
     font-size: 11px;
@@ -1244,7 +1244,7 @@
       const sub = document.createElement('span');
       const bits = [];
       if (s.desc) bits.push(s.desc);
-      if (slides.length > 1) bits.push((cur + 1) + ' / ' + slides.length);
+      if (slides.length > 1) bits.push('사진 ' + (cur + 1) + ' / ' + slides.length);
       sub.textContent = bits.join(' · ');
       if (sub.textContent) lbCap.appendChild(sub);
       const multi = slides.length > 1;
