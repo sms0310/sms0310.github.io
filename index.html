@@ -440,6 +440,142 @@
     font-weight: 700;
   }
 
+  /* Construction Cases Gallery */
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (min-width: 720px) {
+    .case-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  }
+  @media (min-width: 1020px) {
+    .case-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .case-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: zoom-in;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .case-photo {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .case-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s ease;
+  }
+  .case-card:hover .case-photo img,
+  .case-card:focus-visible .case-photo img { transform: scale(1.045); }
+  .case-count {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(6, 21, 46, 0.72);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .2px;
+  }
+  .case-body { padding: 10px 12px 12px; }
+  .case-cat {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    color: var(--accent);
+  }
+  .case-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    margin-top: 2px;
+  }
+  .case-item[hidden] { display: none; }
+
+  /* Lightbox */
+  .lb {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(4, 11, 24, 0.94);
+    padding: calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
+    backdrop-filter: blur(3px);
+  }
+  .lb[hidden] { display: none; }
+  .lb-figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+  }
+  .lb-figure img {
+    max-width: min(94vw, 1280px);
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+    background: #0b1424;
+  }
+  .lb-cap {
+    color: #f8fafc;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .lb-cap span {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(203, 213, 225, 0.8);
+    margin-top: 3px;
+  }
+  .lb-btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(15, 27, 48, 0.82);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .lb-close { top: calc(10px + env(safe-area-inset-top)); right: 12px; font-size: 18px; }
+  .lb-prev { left: 10px; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 10px; top: 50%; transform: translateY(-50%); }
+  .lb-btn[hidden] { display: none; }
+
   /* Process */
   .process {
     display: grid;
@@ -530,6 +666,7 @@
     </a>
     <nav class="nav-links">
       <a href="#business">사업분야</a>
+      <a href="#cases">시공사례</a>
       <a href="#works">주요실적</a>
       <a href="#history">회사연혁</a>
       <a href="#contact">회사안내</a>
@@ -763,6 +900,169 @@
     </div>
   </section>
 
+  <section id="cases">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Construction Cases</div>
+        <h2 class="sec-title">현장 시공사례</h2>
+        <p class="sec-desc">직접 제작·시공한 현장 사진입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+      </div>
+
+      <div class="filter-row" id="case-filters">
+        <button class="filter-btn active" data-case-cat="all">전체 (13)</button>
+        <button class="filter-btn" data-case-cat="railing">난간·핸드레일 (5)</button>
+        <button class="filter-btn" data-case-cat="frame">창호·프레임 (2)</button>
+        <button class="filter-btn" data-case-cat="door">도어·철물 (2)</button>
+        <button class="filter-btn" data-case-cat="steel">구조물·철물 (4)</button>
+      </div>
+
+      <div class="case-grid" id="case-grid">
+        <button class="case-card case-item" type="button" data-cat="steel" data-title="태양광 하지 구조물" data-desc="옥상 태양광 모듈 지지 철골 구조물" data-photos="cases/01-solar-frame.jpg">
+          <div class="case-photo">
+            <img src="cases/01-solar-frame.jpg" alt="건물 옥상에 설치된 태양광 모듈 하지 철골 구조물" loading="lazy" decoding="async">
+            <span class="case-count">1장</span>
+          </div>
+          <div class="case-body">
+            <div class="case-cat">구조물·철물</div>
+            <div class="case-name">태양광 하지 구조물</div>
+          </div>
+        </button>
+
+        <button class="case-card case-item" type="button" data-cat="railing" data-title="스텐 난간대 (외부 계단)" data-desc="외부 계단 스테인리스 난간대" data-photos="cases/02-stainless-stair-railing.jpg">
+          <div class="case-photo">
+            <img src="cases/02-stainless-stair-railing.jpg" alt="건물 외부 계단에 설치된 스텐 난간대" loading="lazy" decoding="async">
+            <span class="case-count">1장</span>
+          </div>
+          <div class="case-body">
+            <div class="case-cat">난간·핸드레일</div>
+            <div class="case-name">스텐 난간대 (외부 계단)</div>
+          </div>
+        </button>
+
+        <button class="case-card case-item" type="button" data-cat="steel" data-title="등받이 안전 사다리" data-desc="옥상 안전 사다리 (등받이형)" data-photos="cases/03-safety-ladder.jpg">
+          <div class="case-photo">
+            <img src="cases/03-safety-ladder.jpg" alt="건물 외벽에 설치된 등받이형 안전 사다리" loading="lazy" decoding="async">
+            <span class="case-count">1장</span>
+          </div>
+          <div class="case-body">
+            <div class="case-cat">구조물·철물</div>
+            <div class="case-name">등받이 안전 사다리</div>
+          </div>
+        </button>
+
+        <button class="case-card case-item" type="button" data-cat="frame" data-title="스테인리스 프레임 (실내 파티션·도어)" data-desc="실내 파티션·도어 스테인리스 프레임" data-photos="cases/04-stainless-partition-1.jpg|cases/05-stainless-partition-2.jpg">
+          <div class="case-photo">
+            <img src="cases/04-stainless-partition-1.jpg" alt="실내 스테인리스 파티션과 유리 도어 프레임" loading="lazy" decoding="async">
+            <span class="case-count">2장</span>
+          </div>
+          <div class="case-body">
+            <div class="case-cat">창호·프레임</div>
+            <div class="case-name">스테인리스 프레임 (실내 파티션·도어)</div>
+          </div>
+        </button>
+
+        <button class="case-card case-item" type="button" data-cat="railing" data-title="철재 난간대 (테라스)" data-desc="테라스 외부 철재 난간대" data-photos="cases/06-steel-terrace-railing-1.jpg|cases/07-steel-terrace-railing-2.jpg">
+          <div class="case-photo">
+            <img src="cases/06-steel-terrace-railing-1.jpg" alt="건물 테라스에 설치된 철재 난간대" loading="lazy" decoding="async">
+            <span class="case-count">2장</span>
+          </div>
+          <div class="case-body">
+            <div class="case-cat">난간·핸드레일</div>
+            <div class="case-name">철재 난간대 (테라스)</div>
+          </div>
+        </button>
+
+        <button class="case-card case-item" type="button" data-cat="railing" data-title="유리 난간 (실내)" data-desc="실내 계단 유리 난간" data-photos="cases/08-glass-railing.jpg">
+          <div class="case-photo">
+            <img src="cases/08-glass-railing.jpg" alt="실내 계단에 설치된 유리 난간" loading="lazy" decoding="async">
+            <span class="case-count">1장</span>
+          </div>
+          <div class="case-body">
+            <div class="case-cat">난간·핸드레일</div>
+            <div class="case-name">유리 난간 (실내)</div>
+          </div>
+        </button>
+
+        <button class="case-card case-item" type="button" data-cat="door" data-title="FSD·SD 스틸도어 (방화문·철제문)" data-desc="방화문·철제문 스틸도어" data-photos="cases/09-steel-door.jpg">
+          <div class="case-photo">
+            <img src="cases/09-steel-door.jpg" alt="복도에 설치된 FSD·SD 스틸도어(방화문·철제문)" loading="lazy" decoding="async">
+            <span class="case-count">1장</span>
+          </div>
+          <div class="case-body">
+            <div class="case-cat">도어·철물</div>
+            <div class="case-name">FSD·SD 스틸도어 (방화문·철제문)</div>
+          </div>
+        </button>
+
+        <button class="case-card case-item" type="button" data-cat="railing" data-title="계단 난간 및 벽부형 핸드레일" data-desc="계단 철제 난간과 벽부형 핸드레일" data-photos="cases/10-stair-handrail-1.jpg|cases/11-stair-handrail-2.jpg">
+          <div class="case-photo">
+            <img src="cases/10-stair-handrail-1.jpg" alt="계단에 설치된 철제 난간과 벽부형 핸드레일" loading="lazy" decoding="async">
+            <span class="case-count">2장</span>
+          </div>
+          <div class="case-body">
+            <div class="case-cat">난간·핸드레일</div>
+            <div class="case-name">계단 난간 및 벽부형 핸드레일</div>
+          </div>
+        </button>
+
+        <button class="case-card case-item" type="button" data-cat="steel" data-title="자전거 보관대" data-desc="스테인리스 자전거 보관대" data-photos="cases/12-bike-rack.jpg">
+          <div class="case-photo">
+            <img src="cases/12-bike-rack.jpg" alt="건물 외부에 설치된 자전거 보관대" loading="lazy" decoding="async">
+            <span class="case-count">1장</span>
+          </div>
+          <div class="case-body">
+            <div class="case-cat">구조물·철물</div>
+            <div class="case-name">자전거 보관대</div>
+          </div>
+        </button>
+
+        <button class="case-card case-item" type="button" data-cat="frame" data-title="출입구 스텐 프레임" data-desc="건물 출입구 스테인리스 프레임·도어" data-photos="cases/13-entrance-stainless-frame.jpg">
+          <div class="case-photo">
+            <img src="cases/13-entrance-stainless-frame.jpg" alt="건물 출입구에 설치된 스텐 프레임과 유리 도어" loading="lazy" decoding="async">
+            <span class="case-count">1장</span>
+          </div>
+          <div class="case-body">
+            <div class="case-cat">창호·프레임</div>
+            <div class="case-name">출입구 스텐 프레임</div>
+          </div>
+        </button>
+
+        <button class="case-card case-item" type="button" data-cat="railing" data-title="스텐난간 및 장비반입구 뚜껑" data-desc="스텐 난간과 장비반입구 뚜껑" data-photos="cases/14-utility-cover-railing.jpg">
+          <div class="case-photo">
+            <img src="cases/14-utility-cover-railing.jpg" alt="건물 외부 스텐 난간과 장비반입구 뚜껑" loading="lazy" decoding="async">
+            <span class="case-count">1장</span>
+          </div>
+          <div class="case-body">
+            <div class="case-cat">난간·핸드레일</div>
+            <div class="case-name">스텐난간 및 장비반입구 뚜껑</div>
+          </div>
+        </button>
+
+        <button class="case-card case-item" type="button" data-cat="door" data-title="자동문 출입구·볼라드" data-desc="자동문 출입구와 볼라드" data-photos="cases/15-auto-door-bollard.jpg">
+          <div class="case-photo">
+            <img src="cases/15-auto-door-bollard.jpg" alt="건물 자동문 출입구와 볼라드" loading="lazy" decoding="async">
+            <span class="case-count">1장</span>
+          </div>
+          <div class="case-body">
+            <div class="case-cat">도어·철물</div>
+            <div class="case-name">자동문 출입구·볼라드</div>
+          </div>
+        </button>
+
+        <button class="case-card case-item" type="button" data-cat="steel" data-title="카스토퍼" data-desc="주차장 카스토퍼" data-photos="cases/16-car-stopper.jpg">
+          <div class="case-photo">
+            <img src="cases/16-car-stopper.jpg" alt="주차장에 설치된 카스토퍼" loading="lazy" decoding="async">
+            <span class="case-count">1장</span>
+          </div>
+          <div class="case-body">
+            <div class="case-cat">구조물·철물</div>
+            <div class="case-name">카스토퍼</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
   <section id="history">
     <div class="wrap">
       <div class="sec-head">
@@ -863,6 +1163,16 @@
   </section>
 </main>
 
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="시공사례 사진 크게 보기" hidden>
+  <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="닫기">✕</button>
+  <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="이전 사진">‹</button>
+  <figure class="lb-figure">
+    <img id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+    <figcaption class="lb-cap" id="lb-cap"></figcaption>
+  </figure>
+  <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="다음 사진">›</button>
+</div>
+
 <footer>
   <div class="wrap">
     © 2026 주식회사 에스엠산업건설 (SM Construction Co., Ltd.). All rights reserved.
@@ -870,7 +1180,7 @@
 </footer>
 
 <script>
-  const buttons = document.querySelectorAll('.filter-btn');
+  const buttons = document.querySelectorAll('#filters .filter-btn');
   const items = document.querySelectorAll('.work-item');
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -882,6 +1192,118 @@
       });
     });
   });
+
+  /* ---- 시공사례 갤러리 + 라이트박스 ---- */
+  (function () {
+    const grid = document.getElementById('case-grid');
+    if (!grid) return;
+    const cards = Array.from(grid.querySelectorAll('.case-item'));
+    const caseBtns = document.querySelectorAll('#case-filters .filter-btn');
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCap = document.getElementById('lb-cap');
+    const lbPrev = document.getElementById('lb-prev');
+    const lbNext = document.getElementById('lb-next');
+    const lbClose = document.getElementById('lb-close');
+    let slides = [];
+    let cur = 0;
+    let lastFocus = null;
+
+    caseBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        caseBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.caseCat;
+        cards.forEach(card => {
+          card.hidden = !(cat === 'all' || card.dataset.cat === cat);
+        });
+      });
+    });
+
+    function collect() {
+      slides = [];
+      cards.forEach(card => {
+        if (card.hidden) return;
+        const title = card.dataset.title || '';
+        const desc = card.dataset.desc || '';
+        (card.dataset.photos || '').split('|').forEach(src => {
+          if (src) slides.push({ src, title, desc });
+        });
+      });
+    }
+
+    function render() {
+      const s = slides[cur];
+      if (!s) return;
+      lbImg.src = s.src;
+      lbImg.alt = s.title;
+      lbCap.textContent = '';
+      const name = document.createElement('strong');
+      name.textContent = s.title;
+      lbCap.appendChild(name);
+      const sub = document.createElement('span');
+      const bits = [];
+      if (s.desc) bits.push(s.desc);
+      if (slides.length > 1) bits.push((cur + 1) + ' / ' + slides.length);
+      sub.textContent = bits.join(' · ');
+      if (sub.textContent) lbCap.appendChild(sub);
+      const multi = slides.length > 1;
+      lbPrev.hidden = !multi;
+      lbNext.hidden = !multi;
+      const pre = slides[(cur + 1) % slides.length];
+      if (multi && pre) { const im = new Image(); im.src = pre.src; }
+    }
+
+    function open(src) {
+      collect();
+      const i = slides.findIndex(s => s.src === src);
+      cur = i < 0 ? 0 : i;
+      lastFocus = document.activeElement;
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+      render();
+      (lbNext.hidden ? lbClose : lbNext).focus();
+    }
+
+    function close() {
+      lb.hidden = true;
+      document.body.style.overflow = '';
+      lbImg.removeAttribute('src');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    function step(n) {
+      cur = (cur + n + slides.length) % slides.length;
+      render();
+    }
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const first = (card.dataset.photos || '').split('|')[0];
+        open(first);
+      });
+    });
+
+    lbClose.addEventListener('click', close);
+    lbPrev.addEventListener('click', () => step(-1));
+    lbNext.addEventListener('click', () => step(1));
+    lb.addEventListener('click', e => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', e => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'ArrowRight') step(1);
+    });
+
+    let touchX = null;
+    lb.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (slides.length > 1 && Math.abs(dx) > 45) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  })();
 </script>
 </body>
 </html>
