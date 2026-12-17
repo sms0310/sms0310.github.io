@@ -644,6 +644,133 @@
   }
   .c-btn.mail { grid-column: 1 / -1; background: var(--surface); color: var(--accent); border-color: var(--accent); }
 
+  /* Online Quote Form */
+  .quote-card { padding: 22px; }
+  .quote-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .quote-banner[hidden] { display: none; }
+  .quote-banner .qb-icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .quote-banner .qb-sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .quote-form { display: grid; gap: 14px; }
+  .qf-row { display: grid; gap: 14px; }
+  @media (min-width: 620px) {
+    .qf-row { grid-template-columns: 1fr 1fr; }
+  }
+  .qf-field { display: grid; gap: 6px; min-width: 0; }
+  .qf-field label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-2);
+  }
+  .qf-field label .req { color: #dc2626; margin-left: 2px; }
+  .qf-field input,
+  .qf-field select,
+  .qf-field textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .qf-field input::placeholder,
+  .qf-field textarea::placeholder { color: var(--ink-3); }
+  .qf-field input:focus,
+  .qf-field select:focus,
+  .qf-field textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 18%, transparent);
+  }
+  .qf-field textarea { min-height: 120px; resize: vertical; line-height: 1.55; }
+  .qf-field select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink-3) 50%), linear-gradient(135deg, var(--ink-3) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 52%, calc(100% - 14px) 52%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 38px;
+  }
+  .qf-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px 18px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--navy-900);
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(10, 36, 77, 0.22);
+    transition: transform .12s ease, background .15s ease;
+  }
+  .qf-submit:hover { background: var(--navy-700); }
+  .qf-submit:active { transform: translateY(1px); }
+  .qf-note { font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
+  .quote-direct {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .quote-direct strong { color: var(--ink); font-weight: 800; }
+  .quote-direct a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .quote-direct a.primary { background: var(--navy-900); color: #fff; border-color: var(--navy-900); }
+  .quote-direct a.mail { color: var(--accent); border-color: var(--accent); background: var(--surface); }
+
   footer {
     margin-top: 16px;
     padding: 24px 0 12px;
@@ -672,6 +799,7 @@
       <a href="#cases">시공사례</a>
       <a href="#works">주요실적</a>
       <a href="#history">회사연혁</a>
+      <a href="#quote">견적문의</a>
       <a href="#contact">회사안내</a>
     </nav>
     <a href="tel:010-9098-0455" class="nav-cta">전화 문의</a>
@@ -688,6 +816,7 @@
         <a href="tel:010-9098-0455" class="btn-primary">📱 010-9098-0455 직통 상담</a>
         <a href="tel:053-567-5677" class="btn-ghost">📞 053-567-5677 사무실</a>
         <a href="#works" class="btn-ghost">주요 시공실적 보기 ↓</a>
+        <a href="#quote" class="btn-ghost">📝 온라인 견적 문의</a>
       </div>
       <div class="stats">
         <div>
@@ -1179,6 +1308,71 @@
     </div>
   </section>
 
+  <section id="quote">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Online Quote</div>
+        <h2 class="sec-title">온라인 견적 · 시공 문의</h2>
+        <p class="sec-desc">현장 위치와 공사 내용을 남겨 주시면 확인 후 연락드립니다. 급한 문의는 전화가 가장 빠릅니다.</p>
+      </div>
+
+      <div class="card quote-card">
+        <div class="quote-banner" id="quote-banner" role="status" aria-live="polite" hidden>
+          <span class="qb-icon" aria-hidden="true">✓</span>
+          <div>
+            견적 문의가 접수되었습니다. 확인 후 연락드리겠습니다.
+            <span class="qb-sub">접수 확인은 대표전화 053-567-5677 또는 010-9098-0455로 연락 주셔도 됩니다.</span>
+          </div>
+        </div>
+
+        <form class="quote-form" action="https://formsubmit.co/sm5675677@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="[SM산업건설 홈페이지] 새 견적·시공 문의">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://sms0310.github.io/?submitted=1#quote">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="qf-row">
+            <div class="qf-field">
+              <label for="q-name">고객명 / 업체명 <span class="req" aria-hidden="true">*</span></label>
+              <input id="q-name" name="name" type="text" placeholder="예) 홍길동 / (주)대구건설" required autocomplete="name">
+            </div>
+            <div class="qf-field">
+              <label for="q-phone">연락처 <span class="req" aria-hidden="true">*</span></label>
+              <input id="q-phone" name="phone" type="tel" placeholder="예) 010-1234-5678" required autocomplete="tel" inputmode="tel">
+            </div>
+          </div>
+
+          <div class="qf-field">
+            <label for="q-category">공사 종류</label>
+            <select id="q-category" name="category">
+              <option value="금속창호공사">금속창호공사</option>
+              <option value="알루미늄 창호·유리">알루미늄 창호·유리</option>
+              <option value="방화·스피드셔터">방화·스피드셔터</option>
+              <option value="금속난간·휀스">금속난간·휀스</option>
+              <option value="잡철물·기타">잡철물·기타</option>
+            </select>
+          </div>
+
+          <div class="qf-field">
+            <label for="q-message">현장 위치 · 문의 내용 <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="q-message" name="message" placeholder="예) 대구 북구 ○○로 123, 신축 건물 3층 알루미늄 창호 시공 견적 부탁드립니다. (시공 시기·수량 등)" required></textarea>
+          </div>
+
+          <button type="submit" class="qf-submit">📝 견적 문의 보내기</button>
+          <p class="qf-note">* 표시 항목은 필수 입력입니다. 접수된 내용은 견적 상담 목적으로만 사용합니다.</p>
+        </form>
+
+        <div class="quote-direct">
+          <strong>전화·이메일 바로 연결</strong>
+          <a href="tel:053-567-5677" class="primary">📞 053-567-5677</a>
+          <a href="tel:010-9098-0455" class="primary">📱 010-9098-0455</a>
+          <a href="mailto:sm5675677@naver.com" class="mail">✉️ sm5675677@naver.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="wrap">
       <div class="sec-head">
@@ -1363,6 +1557,15 @@
       touchX = null;
       if (slides.length > 1 && Math.abs(dx) > 45) step(dx < 0 ? 1 : -1);
     }, { passive: true });
+  })();
+
+  /* ---- 온라인 견적 접수 완료 안내 ---- */
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('submitted') === '1') {
+      const banner = document.getElementById('quote-banner');
+      if (banner) banner.hidden = false;
+    }
   })();
 </script>
 </body>
