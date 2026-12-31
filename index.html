@@ -515,6 +515,99 @@
   }
   .case-item[hidden] { display: none; }
 
+  /* 그린스타트업 현장 시공사례 (프로젝트 갤러리) */
+  .project-block {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+  }
+  @media (min-width: 720px) {
+    .project-block { padding: 16px; }
+  }
+  .project-block[hidden] { display: none; }
+  .project-head {
+    background: linear-gradient(135deg, var(--navy-950), var(--navy-900) 62%, var(--navy-700));
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 16px 16px 15px;
+    margin-bottom: 12px;
+  }
+  .project-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .project-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #f3c85c;
+    color: #091833;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .project-meta {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(241, 245, 249, 0.82);
+  }
+  .project-title {
+    font-family: "Do Hyeon", "Pretendard", sans-serif;
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: .2px;
+  }
+  .project-sub {
+    font-size: 13px;
+    color: rgba(241, 245, 249, 0.88);
+    margin-top: 4px;
+  }
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 11px;
+  }
+  .project-tags .tag {
+    background: rgba(255, 255, 255, 0.12);
+    color: #f1f5f9;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 11.5px;
+    padding: 3px 8px;
+  }
+  .case-desc {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    margin-top: 4px;
+  }
+  .case-subhead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 6px 0 10px;
+  }
+  .case-subhead h3 {
+    font-family: "Do Hyeon", "Pretendard", sans-serif;
+    font-size: 19px;
+    font-weight: 400;
+  }
+  .case-subhead span {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+
   /* Lightbox */
   .lb {
     position: fixed;
@@ -1074,8 +1167,175 @@
         <p class="sec-desc">직접 제작·시공한 현장 사진입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
       </div>
 
+      <div class="project-block" id="gs-feature">
+        <div class="project-head">
+          <div class="project-top">
+            <span class="project-chip">시공 완료</span>
+            <span class="project-meta">사진 14장 · 2025.11 ~ · 발주처 (주)아산 / (주)서우건설</span>
+          </div>
+          <h3 class="project-title">대구그린스타트업타운 조성현장</h3>
+          <p class="project-sub">금속창호 · 알루미늄 창호·유리 · 전동셔터 · 부대금속 잡철물 시공 완료</p>
+          <div class="project-tags">
+            <span class="tag">알루미늄 패널·커튼월</span>
+            <span class="tag">전동 롤러셔터</span>
+            <span class="tag">스테인리스 난간·핸드레일</span>
+            <span class="tag">체크플레이트 점검구</span>
+            <span class="tag">디자인 스틸 그레이팅</span>
+            <span class="tag">자전거 보관대</span>
+          </div>
+        </div>
+
+        <div class="case-grid" id="gs-grid">
+        <button class="case-card case-item" type="button" data-title="신축 본관 외관 (알루미늄 패널·유리 커튼월)" data-desc="도로변에서 본 신축 본관 전경. 알루미늄 패널 외벽과 유리 커튼월 창호, 층별로 돌출된 발코니, 1층 필로티 주차장까지 마감했습니다." data-photos="cases/22-gs-main-facade.jpg">
+          <div class="case-photo">
+            <img src="cases/22-gs-main-facade.jpg" alt="도로변에서 바라본 신축 본관 — 알루미늄 패널 외벽과 유리 커튼월 창호, 층별 발코니, 1층 필로티 주차장" loading="lazy" decoding="async">
+          </div>
+          <div class="case-body">
+            <div class="case-cat">현장 전경</div>
+            <div class="case-name">신축 본관 외관 (알루미늄 패널·유리 커튼월)</div>
+            <p class="case-desc">도로변에서 본 신축 본관 전경. 알루미늄 패널 외벽과 유리 커튼월 창호, 층별로 돌출된 발코니, 1층 필로티 주차장까지 마감했습니다.</p>
+          </div>
+        </button>
+        <button class="case-card case-item" type="button" data-title="본관 모서리 유리 커튼월" data-desc="적벽돌 별동 옆에서 올려다본 본관 모서리. 비스듬히 흐르는 유리 커튼월과 알루미늄 패널 마감, 층별 캔틸레버 발코니가 돋보입니다." data-photos="cases/23-gs-curtain-wall.jpg">
+          <div class="case-photo">
+            <img src="cases/23-gs-curtain-wall.jpg" alt="적벽돌 별동 옆에서 올려다본 본관 모서리 — 유리 커튼월 창호와 알루미늄 패널 마감, 층별 캔틸레버 발코니" loading="lazy" decoding="async">
+          </div>
+          <div class="case-body">
+            <div class="case-cat">창호·유리</div>
+            <div class="case-name">본관 모서리 유리 커튼월</div>
+            <p class="case-desc">적벽돌 별동 옆에서 올려다본 본관 모서리. 비스듬히 흐르는 유리 커튼월과 알루미늄 패널 마감, 층별 캔틸레버 발코니가 돋보입니다.</p>
+          </div>
+        </button>
+        <button class="case-card case-item" type="button" data-title="필로티 주차장과 본관 외관" data-desc="주차장 쪽에서 올려다본 본관. 1층 필로티 주차면과 카스토퍼, 보도블럭 포장, 오른쪽 스테인리스 난간 안의 파란 장애인 전용 주차면이 보입니다." data-photos="cases/24-gs-pilotti-parking.jpg">
+          <div class="case-photo">
+            <img src="cases/24-gs-pilotti-parking.jpg" alt="주차장 쪽에서 올려다본 본관 — 1층 필로티 주차장과 카스토퍼, 보도블럭, 파란 장애인 전용 주차면" loading="lazy" decoding="async">
+          </div>
+          <div class="case-body">
+            <div class="case-cat">현장 전경</div>
+            <div class="case-name">필로티 주차장과 본관 외관</div>
+            <p class="case-desc">주차장 쪽에서 올려다본 본관. 1층 필로티 주차면과 카스토퍼, 보도블럭 포장, 오른쪽 스테인리스 난간 안의 파란 장애인 전용 주차면이 보입니다.</p>
+          </div>
+        </button>
+        <button class="case-card case-item" type="button" data-title="별동(적벽돌동) 도로변 외관" data-desc="도로변에서 본 적벽돌 별동. 알루미늄 창호와 대형 롤러셔터, 그 뒤편으로 신축 본관이 이어집니다." data-photos="cases/25-gs-brick-building.jpg">
+          <div class="case-photo">
+            <img src="cases/25-gs-brick-building.jpg" alt="도로변에서 본 적벽돌 별동 — 알루미늄 창호와 대형 롤러셔터, 뒤편의 신축 본관" loading="lazy" decoding="async">
+          </div>
+          <div class="case-body">
+            <div class="case-cat">현장 전경</div>
+            <div class="case-name">별동(적벽돌동) 도로변 외관</div>
+            <p class="case-desc">도로변에서 본 적벽돌 별동. 알루미늄 창호와 대형 롤러셔터, 그 뒤편으로 신축 본관이 이어집니다.</p>
+          </div>
+        </button>
+        <button class="case-card case-item" type="button" data-title="중정에서 본 본관 정면" data-desc="중정 보행로 끝에서 바라본 본관 정면. 알루미늄 패널·유리 커튼월 외관과 1층 유리 출입구, 오른쪽 적벽돌 별동이 나란히 보입니다." data-photos="cases/26-gs-courtyard-front.jpg">
+          <div class="case-photo">
+            <img src="cases/26-gs-courtyard-front.jpg" alt="중정 보행로 끝에서 바라본 본관 정면 — 알루미늄 패널과 유리 커튼월 외관, 1층 유리 출입구, 오른쪽 적벽돌 별동" loading="lazy" decoding="async">
+          </div>
+          <div class="case-body">
+            <div class="case-cat">현장 전경</div>
+            <div class="case-name">중정에서 본 본관 정면</div>
+            <p class="case-desc">중정 보행로 끝에서 바라본 본관 정면. 알루미늄 패널·유리 커튼월 외관과 1층 유리 출입구, 오른쪽 적벽돌 별동이 나란히 보입니다.</p>
+          </div>
+        </button>
+        <button class="case-card case-item" type="button" data-title="대형 전동 롤러셔터" data-desc="별동 대형 개구부에 시공한 슬랫형 롤러셔터. 주위를 알루미늄 창호·패널로 마감해 깔끔하게 정리했습니다." data-photos="cases/27-gs-roller-shutter.jpg">
+          <div class="case-photo">
+            <img src="cases/27-gs-roller-shutter.jpg" alt="별동 대형 개구부에 시공한 슬랫형 롤러셔터와 주변 알루미늄 창호·패널 마감" loading="lazy" decoding="async">
+          </div>
+          <div class="case-body">
+            <div class="case-cat">전동셔터</div>
+            <div class="case-name">대형 전동 롤러셔터</div>
+            <p class="case-desc">별동 대형 개구부에 시공한 슬랫형 롤러셔터. 주위를 알루미늄 창호·패널로 마감해 깔끔하게 정리했습니다.</p>
+          </div>
+        </button>
+        <button class="case-card case-item" type="button" data-title="경사로 스테인리스 핸드레일" data-desc="건물 외벽 경사로에 시공한 스테인리스 핸드레일. 경사로 난간과 벽부형 핸드레일을 나란히 설치하고, 손잡이 양 끝에는 시각장애인 안내 스티커(녹색 띠)를 붙였습니다." data-photos="cases/28-gs-ramp-handrail.jpg">
+          <div class="case-photo">
+            <img src="cases/28-gs-ramp-handrail.jpg" alt="건물 외벽 경사로에 설치한 스테인리스 핸드레일과 벽부형 핸드레일 — 손잡이 양 끝에 시각장애인 안내 스티커" loading="lazy" decoding="async">
+          </div>
+          <div class="case-body">
+            <div class="case-cat">난간·핸드레일</div>
+            <div class="case-name">경사로 스테인리스 핸드레일</div>
+            <p class="case-desc">건물 외벽 경사로에 시공한 스테인리스 핸드레일. 경사로 난간과 벽부형 핸드레일을 나란히 설치하고, 손잡이 양 끝에는 시각장애인 안내 스티커(녹색 띠)를 붙였습니다.</p>
+          </div>
+        </button>
+        <button class="case-card case-item" type="button" data-title="필로티 장애인 주차면 스테인리스 난간" data-desc="필로티 앞 보행로를 따라 설치한 스테인리스 난간. 난간 안쪽에는 파란색으로 도색한 장애인 전용 주차면과 카스토퍼가 있습니다." data-photos="cases/29-gs-pilotti-railing.jpg">
+          <div class="case-photo">
+            <img src="cases/29-gs-pilotti-railing.jpg" alt="필로티 앞 보행로를 따라 설치한 스테인리스 난간 — 안쪽에 파란색 장애인 전용 주차면과 카스토퍼" loading="lazy" decoding="async">
+          </div>
+          <div class="case-body">
+            <div class="case-cat">난간·핸드레일</div>
+            <div class="case-name">필로티 장애인 주차면 스테인리스 난간</div>
+            <p class="case-desc">필로티 앞 보행로를 따라 설치한 스테인리스 난간. 난간 안쪽에는 파란색으로 도색한 장애인 전용 주차면과 카스토퍼가 있습니다.</p>
+          </div>
+        </button>
+        <button class="case-card case-item" type="button" data-title="체크플레이트 점검구 덮개와 안전 난간" data-desc="건물 옆 설비 점검구를 무늬강판(체크플레이트) 덮개 3판으로 마감하고, 주위에 스테인리스 안전 난간을 둘렀습니다. 덮개마다 들어 올리는 손잡이 고리가 달려 있습니다." data-photos="cases/30-gs-checkplate-cover.jpg">
+          <div class="case-photo">
+            <img src="cases/30-gs-checkplate-cover.jpg" alt="무늬강판(체크플레이트) 덮개 3판으로 마감한 설비 점검구와 주위의 스테인리스 안전 난간" loading="lazy" decoding="async">
+          </div>
+          <div class="case-body">
+            <div class="case-cat">부대금속·잡철물</div>
+            <div class="case-name">체크플레이트 점검구 덮개와 안전 난간</div>
+            <p class="case-desc">건물 옆 설비 점검구를 무늬강판(체크플레이트) 덮개 3판으로 마감하고, 주위에 스테인리스 안전 난간을 둘렀습니다. 덮개마다 들어 올리는 손잡이 고리가 달려 있습니다.</p>
+          </div>
+        </button>
+        <button class="case-card case-item" type="button" data-title="주차장 디자인 스틸 그레이팅" data-desc="주차면 사이 배수로를 따라 길게 시공한 디자인 스틸 그레이팅. 삼각 패턴이 들어간 그레이팅으로 마감했고, 주차면에는 카스토퍼를 설치했습니다." data-photos="cases/31-gs-parking-grating.jpg">
+          <div class="case-photo">
+            <img src="cases/31-gs-parking-grating.jpg" alt="주차면 사이 배수로를 따라 길게 시공한 삼각 패턴 디자인 스틸 그레이팅과 카스토퍼" loading="lazy" decoding="async">
+          </div>
+          <div class="case-body">
+            <div class="case-cat">주차장·그레이팅</div>
+            <div class="case-name">주차장 디자인 스틸 그레이팅</div>
+            <p class="case-desc">주차면 사이 배수로를 따라 길게 시공한 디자인 스틸 그레이팅. 삼각 패턴이 들어간 그레이팅으로 마감했고, 주차면에는 카스토퍼를 설치했습니다.</p>
+          </div>
+        </button>
+        <button class="case-card case-item" type="button" data-title="보행로 물결무늬 스틸 그레이팅" data-desc="보행로와 조경 사이 배수로에 시공한 디자인 스틸 그레이팅. 물결무늬 절개 패턴이 보행로를 따라 길게 이어집니다." data-photos="cases/32-gs-walkway-grating.jpg">
+          <div class="case-photo">
+            <img src="cases/32-gs-walkway-grating.jpg" alt="보행로와 조경 사이 배수로에 시공한 물결무늬 디자인 스틸 그레이팅" loading="lazy" decoding="async">
+          </div>
+          <div class="case-body">
+            <div class="case-cat">주차장·그레이팅</div>
+            <div class="case-name">보행로 물결무늬 스틸 그레이팅</div>
+            <p class="case-desc">보행로와 조경 사이 배수로에 시공한 디자인 스틸 그레이팅. 물결무늬 절개 패턴이 보행로를 따라 길게 이어집니다.</p>
+          </div>
+        </button>
+        <button class="case-card case-item" type="button" data-title="자전거 보관대 (캐노피 2연)" data-desc="적벽돌 별동 앞에 설치한 자전거 보관대. 지붕 캐노피 2개소와 웨이브형 거치대, 측면 판넬을 함께 시공했습니다." data-photos="cases/33-gs-bike-shelter-2bay.jpg">
+          <div class="case-photo">
+            <img src="cases/33-gs-bike-shelter-2bay.jpg" alt="적벽돌 별동 앞에 설치한 자전거 보관대 — 캐노피 2연과 웨이브형 거치대, 측면 판넬" loading="lazy" decoding="async">
+          </div>
+          <div class="case-body">
+            <div class="case-cat">부대금속·잡철물</div>
+            <div class="case-name">자전거 보관대 (캐노피 2연)</div>
+            <p class="case-desc">적벽돌 별동 앞에 설치한 자전거 보관대. 지붕 캐노피 2개소와 웨이브형 거치대, 측면 판넬을 함께 시공했습니다.</p>
+          </div>
+        </button>
+        <button class="case-card case-item" type="button" data-title="자전거 보관대 (단독 캐노피)" data-desc="건물 앞에 설치한 단독형 자전거 보관대. 캐노피와 웨이브형 거치대, 'BIKE SHELTER' 표지판과 측면 판넬을 시공했습니다." data-photos="cases/34-gs-bike-shelter-single.jpg">
+          <div class="case-photo">
+            <img src="cases/34-gs-bike-shelter-single.jpg" alt="건물 앞에 설치한 단독형 자전거 보관대 — 캐노피와 웨이브형 거치대, BIKE SHELTER 표지판, 측면 판넬" loading="lazy" decoding="async">
+          </div>
+          <div class="case-body">
+            <div class="case-cat">부대금속·잡철물</div>
+            <div class="case-name">자전거 보관대 (단독 캐노피)</div>
+            <p class="case-desc">건물 앞에 설치한 단독형 자전거 보관대. 캐노피와 웨이브형 거치대, 'BIKE SHELTER' 표지판과 측면 판넬을 시공했습니다.</p>
+          </div>
+        </button>
+        <button class="case-card case-item" type="button" data-title="장애인 전용 주차구역 표지판" data-desc="주차장 입구에 세운 장애인 전용 주차구역 표지판. P·휠체어 심볼과 좌회전 70m 안내가 들어가고, 스테인리스 기둥으로 설치했습니다." data-photos="cases/35-gs-disabled-parking-sign.jpg">
+          <div class="case-photo">
+            <img src="cases/35-gs-disabled-parking-sign.jpg" alt="주차장 입구에 스테인리스 기둥으로 세운 장애인 전용 주차구역 표지판 — P·휠체어 심볼과 좌회전 70m 안내" loading="lazy" decoding="async">
+          </div>
+          <div class="case-body">
+            <div class="case-cat">부대금속·잡철물</div>
+            <div class="case-name">장애인 전용 주차구역 표지판</div>
+            <p class="case-desc">주차장 입구에 세운 장애인 전용 주차구역 표지판. P·휠체어 심볼과 좌회전 70m 안내가 들어가고, 스테인리스 기둥으로 설치했습니다.</p>
+          </div>
+        </button>
+        </div>
+      </div>
+
+      <div class="case-subhead">
+        <h3>그 외 현장 시공사례</h3>
+        <span>품목별로 골라 보세요</span>
+      </div>
+
       <div class="filter-row" id="case-filters">
-        <button class="filter-btn active" data-case-cat="all">전체 (15)</button>
+        <button class="filter-btn active" data-case-cat="all">전체 (15품목)</button>
         <button class="filter-btn" data-case-cat="site">현장 전경 (2)</button>
         <button class="filter-btn" data-case-cat="railing">난간·핸드레일 (5)</button>
         <button class="filter-btn" data-case-cat="frame">창호·프레임 (2)</button>
@@ -1451,7 +1711,9 @@
   (function () {
     const grid = document.getElementById('case-grid');
     if (!grid) return;
-    const cards = Array.from(grid.querySelectorAll('.case-item'));
+    const feature = document.getElementById('gs-feature');
+    const cards = Array.from(document.querySelectorAll('#cases .case-grid .case-item'));
+    const filterCards = Array.from(grid.querySelectorAll('.case-item'));
     const caseBtns = document.querySelectorAll('#case-filters .filter-btn');
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lb-img');
@@ -1468,7 +1730,8 @@
         caseBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const cat = btn.dataset.caseCat;
-        cards.forEach(card => {
+        if (feature) feature.hidden = (cat !== 'all');
+        filterCards.forEach(card => {
           card.hidden = !(cat === 'all' || card.dataset.cat === cat);
         });
       });
@@ -1478,6 +1741,7 @@
       slides = [];
       cards.forEach(card => {
         if (card.hidden) return;
+        if (card.closest('[hidden]')) return;
         const title = card.dataset.title || '';
         const desc = card.dataset.desc || '';
         (card.dataset.photos || '').split('|').forEach(src => {
